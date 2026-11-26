@@ -1,0 +1,32 @@
+# Build output
+bin/
+obj/
+out/
+build/
+artifacts/
+dist/
+
+# Runtime data and disk images
+runtime-data/
+userdata/
+*.img
+*.qcow2
+*.raw
+*.vhd
+*.vhdx
+*.iso
+*.pkg
+*.sfs
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
