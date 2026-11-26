@@ -1,0 +1,71 @@
+================================================================================
+ANDROIDTV-FOR-WINDOWS — PHASE 02 REPORT
+PC BOOT PROOF-OF-CONCEPT
+================================================================================
+Date: 2026-11-27
+Repository: sinchix33/AndroidTV-for-Windows
+Status: IN PROGRESS — TEST PLAN PREPARED, NO BOOT TEST RUN
+
+1. OBJECTIVE
+Determine whether the Android TV 16 userspace from the upstream PS4 project
+can boot using a PC-compatible x86_64 kernel and runtime.
+
+2. WORK COMPLETED IN THIS REPORTING SESSION
+- Defined the separation between PS4-specific boot components and PC boot.
+- Documented package SHA-256 verification.
+- Documented upstream package extraction and asset inventory steps.
+- Defined the PC kernel/initramfs investigation requirements.
+- Identified QEMU/WHPX as a candidate backend for evaluation, not a confirmed choice.
+- Defined boot acceptance criteria and target-device constraints.
+
+3. VERIFIED FACTS
+- Target OS reported: Windows 10 Enterprise LTSC 21H2, 64-bit.
+- Target hardware reported: Intel Atom x5-Z8350, 4 cores, approximately 4 GB RAM.
+- Last reported free storage: approximately 14.3 GB.
+- Upstream Android TV 16 v0.1 package expected SHA-256:
+  7a930b70d4eef5c9c3e48db7e18db5e803a43d190b4176bb41120da7d7a1ad2f
+- Upstream PS4 kernel and Orbis-specific boot chain are not suitable as a
+  direct Windows/PC boot path.
+
+4. TEST RESULTS
+- Package downloaded in this session: NO
+- Package checksum verified in this session: NO
+- Package extracted in this session: NO
+- Android system image inspected in this session: NO
+- PC kernel selected: NO
+- QEMU boot attempted: NO
+- Android TV launcher reached: NO
+
+5. HOW TO RUN — PACKAGE HASH CHECK (PowerShell)
+$Pkg = "D:\AndroidTV\Android-TV-for-PS4-16-v0.1.pkg"
+Get-FileHash -Algorithm SHA256 $Pkg
+
+The returned SHA256 must match the expected value in section 3.
+
+6. HOW TO RUN — UPSTREAM EXTRACTION (Linux x86-64)
+export ATV_PKG="/path/to/Android-TV-for-PS4-16-v0.1.pkg"
+python3 releases/android16/scripts/verify-release.py --pkg "$ATV_PKG"
+"$ATV_SDK/bin/linux/PkgTool.Core" pkg_extract "$ATV_PKG" build/extracted
+python3 releases/android16/scripts/verify-release.py --assets build/extracted/uroot/assets
+
+7. BLOCKERS
+- The package must be present locally and its checksum verified.
+- Extracted system image format and partition layout must be inventoried.
+- A PC-compatible kernel/initramfs and Android mount strategy must be identified.
+- Licensing/provenance must be reviewed before redistributing upstream assets.
+
+8. NEXT ACTIONS
+1. Obtain and verify the upstream Android TV 16 v0.1 package.
+2. Extract and inventory the package using upstream tooling.
+3. Identify the Android system image and PS4-only components.
+4. Select a PC-compatible x86_64 kernel/initramfs.
+5. Attempt a minimal boot and capture logs.
+
+9. COMPLETION RULE
+Phase 02 must not be marked complete until Android userspace has reached a
+stable Android TV home screen in the PC guest and the acceptance evidence
+listed in docs/PHASE_02_PLAN.md has been recorded.
+
+================================================================================
+END OF REPORT
+================================================================================
